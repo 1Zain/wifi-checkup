@@ -31,4 +31,4 @@ Contrast (WCAG): mint on navy 9.9:1, green on the light banner 4.7:1, all body t
 
 ## Type
 
-[Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (SIL Open Font License 1.1) for both Latin and Arabic. The logo SVGs are drawn shapes with no fonts. The banners are rendered from `source/*.html` with headless Chrome at 2×.
+[Readex Pro](https://fonts.google.com/specimen/Readex+Pro) (SIL Open Font License 1.1). The logo SVGs are drawn shapes with no fonts. The banners are rendered from `source/*.html` with headless Chrome at 2×.
