@@ -47,7 +47,7 @@ plugins/wifi-checkup/skills/wifi-checkup/
 | `dev` | Work in progress. **All pull requests go here.** |
 | `main` | The released version that people install. It only changes when a new version is released. |
 
-Pull requests opened against `main` are switched to `dev` automatically.
+Pull requests opened against `main` are switched to `dev` automatically within about 15 minutes.
 
 ## Making a change
 
