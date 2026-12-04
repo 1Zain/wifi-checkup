@@ -46,6 +46,22 @@ Reading the router needs a browser tool, such as Claude in Chrome or Claude Code
 
 Copy `plugins/wifi-checkup/skills/wifi-checkup` to `~/.claude/skills/wifi-checkup`.
 
+## Use with other AI tools
+
+wifi-checkup uses the open [Agent Skills](https://agentskills.io) format, so it isn't limited to Claude. Other AI agents that support skills, such as OpenAI Codex, GitHub Copilot, Cursor and Gemini CLI, can load it too.
+
+1. Copy the `plugins/wifi-checkup/skills/wifi-checkup` folder to wherever your tool loads skills from (see its docs).
+2. Ask something like *"my Wi-Fi is slow, check my router"*.
+
+For the full checkup, the AI needs to be able to:
+
+- **run commands** on your computer, for the Mac or Windows test script, and
+- **control a browser**, to read your router and fiber-box pages.
+
+Without a browser, it can still test your computer and explain the results. Chat-only AI websites can't run the scripts or open your router.
+
+So far it has only been tested with Claude. If you try it with another tool, please [open an issue](https://github.com/1Zain/wifi-checkup/issues/new/choose) and tell us how it went.
+
 ## Example requests
 
 - "my internet keeps cutting out, can you check the router?"
@@ -108,6 +124,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In particular, **remove MAC addre
 **التنصيب بتطبيق Claude:**
 1. نزّل **wifi-checkup.zip** من صفحة [Releases](https://github.com/1Zain/wifi-checkup/releases/latest).
 2. افتح **Settings → Capabilities → Skills** وارفع الملف.
+
+**ويا أدوات ذكاء اصطناعي ثانية:** المهارة مكتوبة بصيغة [Agent Skills](https://agentskills.io) المفتوحة، فتشتغل ويا أي أداة تدعم الـSkills، مثل OpenAI Codex وGitHub Copilot وCursor وGemini CLI. انسخ مجلد `plugins/wifi-checkup/skills/wifi-checkup` للمكان اللي الأداة تقرأ منه الـSkills. حتى تسوي الفحص الكامل، لازم الأداة تگدر تشغّل أوامر على جهازك وتتحكم بمتصفح. لحد الآن جربناها ويا Claude بس.
 
 **المساهمة:** المشروع مفتوح المصدر، ونرحب بأي Issue أو Pull Request، خصوصاً تجربة سكربت الويندوز أو إضافة معلومات عن راوترات ثانية. ابعث الـPull Request على فرع `dev`. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) أول.
 
