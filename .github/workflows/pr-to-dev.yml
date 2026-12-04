@@ -1,26 +1,37 @@
-# Pull requests opened against main are switched to dev automatically.
+# Every 15 minutes, open pull requests into main are switched to dev.
 # main only receives tested releases (the dev -> main pull request is left alone).
-# Safe with pull_request_target: it never checks out or runs code from the pull request.
+# Runs on a schedule because GitHub blocks pull_request_target on public repos by default.
+# It never checks out or runs code from a pull request.
 name: Send pull requests to dev
 
 on:
-  pull_request_target:
-    types: [opened, reopened]
-    branches: [main]
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
 
 permissions:
-  contents: read
   pull-requests: write
+
+concurrency:
+  group: pr-to-dev
 
 jobs:
   retarget:
-    if: github.event.pull_request.head.ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Change target branch to dev
+      - name: Switch pull requests from main to dev
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
         run: |
-          gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --base dev
-          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Thanks for the pull request! New changes go to the \`dev\` branch first, so I switched this one from \`main\` to \`dev\`. \`main\` only gets tested releases. If GitHub now shows conflicts, please update your branch from \`dev\`."
+          prs=$(gh api "repos/$REPO/pulls?state=open&base=main&per_page=100" |
+            jq -r --arg repo "$REPO" '.[] | select(.head.ref != "dev" or .head.repo.full_name != $repo) | .number')
+          if [ -z "$prs" ]; then
+            echo "No pull requests to switch."
+            exit 0
+          fi
+          for pr in $prs; do
+            echo "Switching #$pr from main to dev"
+            gh api -X PATCH "repos/$REPO/pulls/$pr" -f base=dev --silent
+            gh api "repos/$REPO/issues/$pr/comments" --silent -f body="Thanks for the pull request! New changes go to the \`dev\` branch first, so I switched this one from \`main\` to \`dev\`. \`main\` only gets tested releases. If GitHub now shows conflicts, please update your branch from \`dev\`."
+          done
