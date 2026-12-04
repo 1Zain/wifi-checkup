@@ -1,3 +1,5 @@
+<!-- Please open pull requests into the `dev` branch, not `main`. -->
+
 ## What changed
 
 <!-- A short description of the change. -->
@@ -17,4 +19,4 @@
 - [ ] No personal details in the change or screenshots (MAC addresses, public IP, device/Wi-Fi names, serials)
 - [ ] Scripts I touched still run (`bash -n` / PowerShell)
 - [ ] `claude plugin validate .` passes (if you have Claude Code)
-- [ ] Version bumped in `plugin.json` and `marketplace.json` (user-facing changes only)
+- [ ] This pull request targets `dev` (the maintainer bumps the version at release time)

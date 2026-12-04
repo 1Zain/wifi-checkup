@@ -78,6 +78,8 @@ This is an open-source project, and issues and pull requests are welcome. Ways t
 - **Add notes for your router or fiber box** using the "Add or improve a router / fiber box" issue form, or send a pull request.
 - **Report problems** with the "Problem report" form.
 
+**Send pull requests to the `dev` branch.** `main` holds the released version that people install, and it's updated only when a new version is released.
+
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In particular, **remove MAC addresses, public IPs, device and Wi-Fi names, and never post passwords** in issues. Report security or privacy problems privately; see [SECURITY.md](SECURITY.md).
 
 ---
@@ -107,7 +109,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In particular, **remove MAC addre
 1. نزّل **wifi-checkup.zip** من صفحة [Releases](https://github.com/1Zain/wifi-checkup/releases/latest).
 2. افتح **Settings → Capabilities → Skills** وارفع الملف.
 
-**المساهمة:** المشروع مفتوح المصدر، ونرحب بأي Issue أو Pull Request، خصوصاً تجربة سكربت الويندوز أو إضافة معلومات عن راوترات ثانية. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) أول.
+**المساهمة:** المشروع مفتوح المصدر، ونرحب بأي Issue أو Pull Request، خصوصاً تجربة سكربت الويندوز أو إضافة معلومات عن راوترات ثانية. ابعث الـPull Request على فرع `dev`. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) أول.
 
 ## License
 

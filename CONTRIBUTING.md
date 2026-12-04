@@ -40,15 +40,24 @@ plugins/wifi-checkup/skills/wifi-checkup/
     └── isp-message.md                   ← messages for the internet provider
 ```
 
+## Branches
+
+| Branch | What it holds |
+|---|---|
+| `dev` | Work in progress. **All pull requests go here.** |
+| `main` | The released version that people install. It only changes when a new version is released. |
+
+Pull requests opened against `main` are switched to `dev` automatically.
+
 ## Making a change
 
-1. Fork the repo and create a branch.
+1. Fork the repo and create a branch **from `dev`**.
 2. Make your change.
 3. Test what you touched:
    - Mac script: `bash -n scripts/wifi_check_mac.sh`, then run it.
    - Windows script: run it in Windows PowerShell 5.1, and PowerShell 7 if you have it.
    - Plugin files: `claude plugin validate .` from the repo root, if you have Claude Code.
-4. Open a pull request and fill in the template, including what you tested on (OS, router model, firmware).
+4. Open a pull request **into `dev`** and fill in the template, including what you tested on (OS, router model, firmware).
 
 ### Adding a router or fiber-box brand
 
@@ -76,7 +85,16 @@ Pull requests that weaken these won't be merged.
 
 ## Releases
 
-For user-facing changes, bump `version` in both `plugin.json` and `marketplace.json`. The maintainer publishes releases with an updated `wifi-checkup.zip`.
+Contributors don't need to change the version; the maintainer does it at release time.
+
+How a release works (maintainer):
+
+1. Changes collect on `dev`.
+2. When a set of changes is ready, bump `version` on `dev` in both `plugins/wifi-checkup/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (for example `1.0.0` → `1.1.0`).
+3. Open a pull request from `dev` into `main` and merge it.
+4. The **Release** workflow then creates the `vX.Y.Z` release with a fresh `wifi-checkup.zip` and auto-generated notes. If the version didn't change, it does nothing.
+
+Version numbers: `1.0.1` for fixes, `1.1.0` for new features or router brands, `2.0.0` for big changes in how the skill works.
 
 ## Code of conduct
 
@@ -89,3 +107,5 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 نرحب بأي مساعدة: تجربة سكربت الويندوز، إضافة معلومات عن راوترات أو أجهزة فايبر ثانية، الإبلاغ عن مشكلة، أو تحسين الترجمة.
 
 **مهم:** قبل ما تنشر أي نتيجة، امسح عناوين الـMAC، والـIP العام، وأسماء الأجهزة والشبكة، ولا تنشر أي كلمة سر أبداً.
+
+**الفروع:** كل Pull Request يروح على فرع `dev`. فرع `main` بيه بس النسخة الرسمية اللي الناس تنصّبها، وما يتغيّر إلا بإصدار جديد.

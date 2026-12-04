@@ -1,0 +1,56 @@
+# Creates a GitHub release (with wifi-checkup.zip) whenever main gets a new version number.
+# Bump "version" in both plugin.json and marketplace.json on dev, then merge dev -> main.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: |
+          v=$(jq -r .version plugins/wifi-checkup/.claude-plugin/plugin.json)
+          m=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
+          if [ "$v" != "$m" ]; then
+            echo "::error::Version mismatch: plugin.json has $v but marketplace.json has $m"
+            exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Check if this version is already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "v${{ steps.v.outputs.version }} already released; nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build wifi-checkup.zip
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          cd plugins/wifi-checkup/skills
+          zip -qr -X "$GITHUB_WORKSPACE/wifi-checkup.zip" wifi-checkup
+
+      - name: Create release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.v.outputs.version }}" wifi-checkup.zip \
+            --target "$GITHUB_SHA" \
+            --title "wifi-checkup v${{ steps.v.outputs.version }}" \
+            --generate-notes
