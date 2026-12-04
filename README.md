@@ -1,4 +1,15 @@
-# wifi-checkup
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" alt="wifi-checkup: find and fix what's slowing your home Wi-Fi" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/1Zain/wifi-checkup/releases/latest"><img src="https://img.shields.io/github/v/release/1Zain/wifi-checkup?color=0A7F55&label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/1Zain/wifi-checkup?color=0A7F55" alt="MIT license"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent%20Skills-0B1F33" alt="Agent Skills format"></a>
+</p>
 
 A skill for Claude that finds and fixes what is slowing down home Wi-Fi and internet.
 

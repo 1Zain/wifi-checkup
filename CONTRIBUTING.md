@@ -26,6 +26,7 @@ Local addresses like `192.168.1.1` are fine to keep.
 
 ```
 .claude-plugin/marketplace.json          ← makes this repo installable in Claude Code
+assets/                                  ← logo, banners and brand notes (see assets/README.md)
 plugins/wifi-checkup/.claude-plugin/plugin.json
 plugins/wifi-checkup/skills/wifi-checkup/
 ├── SKILL.md                             ← the steps Claude follows
