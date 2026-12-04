@@ -1,0 +1,44 @@
+name: Problem report
+description: The skill gave wrong advice, misread something, or a script failed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Before pasting anything, remove MAC addresses, your public IP, device and Wi-Fi names, serial numbers, and never include passwords.** Local addresses like 192.168.1.1 are fine.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer
+      options:
+        - macOS
+        - Windows 11
+        - Windows 10
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: router
+    attributes:
+      label: Router (and fiber box / modem, if any)
+      placeholder: e.g. ASUS RT-AX86U, firmware 3.0.0.4.388_xxxxx; ZTE ONU
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you asked Claude, what it did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Script output or error (optional)
+      description: Paste the relevant part, with private details removed.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed MAC addresses, public IP, device/Wi-Fi names and serial numbers, and included no passwords.
+          required: true

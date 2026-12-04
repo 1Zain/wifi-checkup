@@ -70,6 +70,16 @@ Add `--no-speed` / `-NoSpeed` to skip the speed test.
 - Mac script and ASUS steps: tested on a real ZenWiFi AiMesh network with a fiber ONU.
 - Windows script: written for Windows 10/11 but **not yet tested on a real PC**. Reports and fixes are welcome.
 
+## Contributing
+
+This is an open-source project, and issues and pull requests are welcome. Ways to help:
+
+- **Test the Windows script** on a real PC and report what it prints.
+- **Add notes for your router or fiber box** using the "Add or improve a router / fiber box" issue form, or send a pull request.
+- **Report problems** with the "Problem report" form.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. In particular, **remove MAC addresses, public IPs, device and Wi-Fi names, and never post passwords** in issues. Report security or privacy problems privately; see [SECURITY.md](SECURITY.md).
+
 ---
 
 ## بالعربي
@@ -96,6 +106,8 @@ Add `--no-speed` / `-NoSpeed` to skip the speed test.
 **التنصيب بتطبيق Claude:**
 1. نزّل **wifi-checkup.zip** من صفحة [Releases](https://github.com/1Zain/wifi-checkup/releases/latest).
 2. افتح **Settings → Capabilities → Skills** وارفع الملف.
+
+**المساهمة:** المشروع مفتوح المصدر، ونرحب بأي Issue أو Pull Request، خصوصاً تجربة سكربت الويندوز أو إضافة معلومات عن راوترات ثانية. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) أول.
 
 ## License
 
