@@ -1,0 +1,16 @@
+{
+  "name": "wifi-checkup",
+  "owner": { "name": "1Zain" },
+  "metadata": {
+    "description": "Home Wi-Fi and internet checkup skill for Claude.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "wifi-checkup",
+      "source": "./plugins/wifi-checkup",
+      "description": "Find and fix what is slowing down home Wi-Fi and internet: tests the computer, reads the router and fiber box, explains problems in plain words, and fixes only with permission.",
+      "version": "1.0.0"
+    }
+  ]
+}

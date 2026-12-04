@@ -1,0 +1,102 @@
+# wifi-checkup
+
+A skill for Claude that finds and fixes what is slowing down home Wi-Fi and internet.
+
+Ask Claude something like *"my Wi-Fi is slow, check my router"* and it will:
+
+1. **Test your computer's connection:** Wi-Fi signal, delay, packet loss, speed, lag while the line is busy, crowded channels, and the devices on your network. It does this with a built-in script for Mac or Windows.
+2. **Read your router** (you sign in yourself):
+   - each device's band, signal and speed
+   - hidden speed caps and the QoS setup
+   - devices being kicked off or moved between bands
+   - internet drops in the log
+   - port speeds and firmware updates
+3. **Read your fiber box (ONU)** if you have one: fiber signal strength, link to the router, errors.
+4. **Explain it simply:** problems ranked biggest first, what each means, and what fixes it.
+5. **Fix things only after you say yes**, then retest to prove the fix worked.
+6. **Write a message for your internet provider** in Arabic and English, with your drop times and signal readings.
+
+It works with any router brand, with detailed notes for ASUS (including ZenWiFi / AiMesh). It runs on Mac and Windows and answers in English or Arabic.
+
+## Safety
+
+- **You sign in, not Claude.** It never types your router or fiber-box password.
+- **Read-only until you approve.** Every change is explained first, including side effects like a Wi-Fi restart, and needs your yes.
+- **Firmware updates and reboots are always asked about separately.**
+- **Your device names, addresses and Wi-Fi name stay private.** They're never sent to outside services.
+- **The speed test is the only outside traffic.** It uses Apple's servers on Mac and Cloudflare's on Windows.
+
+## Install
+
+### Claude Code (terminal, desktop app or IDE)
+
+```
+/plugin marketplace add 1Zain/wifi-checkup
+/plugin install wifi-checkup@wifi-checkup
+```
+
+### Claude app (claude.ai, desktop, mobile)
+
+1. Download **wifi-checkup.zip** from the [latest release](https://github.com/1Zain/wifi-checkup/releases/latest).
+2. In Claude, open **Settings → Capabilities → Skills** and upload the zip.
+
+Reading the router needs a browser tool, such as Claude in Chrome or Claude Code's built-in browser. The computer tests need a shell (Claude Code).
+
+### Manual
+
+Copy `plugins/wifi-checkup/skills/wifi-checkup` to `~/.claude/skills/wifi-checkup`.
+
+## Example requests
+
+- "my internet keeps cutting out, can you check the router?"
+- "games lag whenever someone downloads something"
+- "is −23.8 dBm on my fiber box good?"
+- "write a message for my ISP about the drops"
+
+## Run the tests yourself (no Claude needed)
+
+```
+bash plugins/wifi-checkup/skills/wifi-checkup/scripts/wifi_check_mac.sh
+```
+
+```
+powershell -ExecutionPolicy Bypass -File plugins\wifi-checkup\skills\wifi-checkup\scripts\wifi_check_windows.ps1
+```
+
+Add `--no-speed` / `-NoSpeed` to skip the speed test.
+
+## Status
+
+- Mac script and ASUS steps: tested on a real ZenWiFi AiMesh network with a fiber ONU.
+- Windows script: written for Windows 10/11 but **not yet tested on a real PC**. Reports and fixes are welcome.
+
+---
+
+## بالعربي
+
+مهارة (Skill) لـ Claude تفحص الواي فاي والانترنت بالبيت، وتلگى شنو دا يبطّئه، وتصلّحه بعد موافقتك.
+
+**شنو تسوي:**
+- تفحص إشارة الواي فاي، والتأخير (ping)، والسرعة، واللاگ من يكون الخط مشغول، والأجهزة الموجودة بالشبكة.
+- تقرأ إعدادات الراوتر (إنت تسجل الدخول بنفسك): إشارة كل جهاز، حدود السرعة المخفية، الـQoS، الانقطاعات بالسجل، والتحديثات.
+- تقرأ جهاز الفايبر (ONU): قوة إشارة الفايبر والربط ويا الراوتر.
+- تشرح المشاكل بكلام بسيط، من الأكبر للأصغر، ويا الحل.
+- ما تغيّر أي إعداد إلا بعد ما توافق، وبعدها تعيد الفحص حتى تتأكد.
+- تكتبلك رسالة جاهزة لشركة الانترنت بالعربي والإنكليزي.
+
+**الأمان:** ما تكتب كلمة السر مالتك أبد، وما تغيّر شي بدون موافقتك، ومعلومات أجهزتك تبقى خاصة.
+
+**التنصيب بـ Claude Code:**
+
+```
+/plugin marketplace add 1Zain/wifi-checkup
+/plugin install wifi-checkup@wifi-checkup
+```
+
+**التنصيب بتطبيق Claude:**
+1. نزّل **wifi-checkup.zip** من صفحة [Releases](https://github.com/1Zain/wifi-checkup/releases/latest).
+2. افتح **Settings → Capabilities → Skills** وارفع الملف.
+
+## License
+
+MIT

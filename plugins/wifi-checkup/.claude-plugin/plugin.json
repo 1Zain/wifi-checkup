@@ -1,0 +1,10 @@
+{
+  "name": "wifi-checkup",
+  "description": "Find and fix what is slowing down home Wi-Fi and internet: tests the computer, reads the router and fiber box, explains problems in plain words, and fixes only with permission. Any router brand, Mac and Windows, English and Arabic.",
+  "version": "1.0.0",
+  "author": { "name": "1Zain" },
+  "homepage": "https://github.com/1Zain/wifi-checkup",
+  "repository": "https://github.com/1Zain/wifi-checkup",
+  "license": "MIT",
+  "keywords": ["wifi", "router", "network", "internet", "asus", "mesh", "fiber", "onu", "qos", "bufferbloat"]
+}
